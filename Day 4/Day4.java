@@ -17,6 +17,15 @@ class Day4 {
         }
 
         System.out.println("Total: " + total);
+
+        System.out.println("-----------------");
+
+        var singleStringInput = instruction.readFileAsString();
+        var totalForSingleStr = instruction.totalInstructions(
+            singleStringInput
+        );
+
+        System.out.println("Total for single line: " + totalForSingleStr);
     }
 }
 
@@ -41,11 +50,9 @@ class Instruction {
     }
 
     private boolean isSequence(String seq, int patternLength) {
-
         char[] pattern = new char[patternLength];
 
         for (int i = 0; i < seq.length(); i++) {
-
             char current = seq.charAt(i);
 
             if (current == '?') {
@@ -56,13 +63,32 @@ class Instruction {
 
             if (pattern[patternIdx] == '\0') {
                 pattern[patternIdx] = current;
-            }
-            else if (pattern[patternIdx] != current) {
+            } else if (pattern[patternIdx] != current) {
                 return false;
             }
         }
 
         return true;
+    }
+
+    public String readFileAsString() {
+        StringBuilder barcode = new StringBuilder();
+
+        try (
+            BufferedReader br = new BufferedReader(
+                new FileReader("Advent of code 2026/Day 4/input.txt")
+            )
+        ) {
+            String line;
+
+            while ((line = br.readLine()) != null) {
+                barcode.append(line.trim());
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return barcode.toString();
     }
 
     public String[] readFile() {
